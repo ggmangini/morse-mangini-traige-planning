@@ -34,15 +34,18 @@ Dar de alta un proyecto aislado en el workspace local, validar conectividad y es
    ```
    El wizard solicita y valida:
    - Selección de paquete base.
-   - Mapeo de estados reales de `jira-schema.json` (categorías `To Do` / `In Progress` / `Done` y estado de deprecación).
+   - Mapeo de estados reales de `jira-schema.json` + estados del preset (categorías `To Do` / `In Progress` / `Done` y estado de deprecación, incluyendo `Cancelled / Won't Do` aunque todavía no exista en Jira).
    - Parámetros de sprints (`duration_weeks`, `velocity_points`, `developers_count`).
    - Elección **Proyecto Nuevo (Ruta A)** vs **Proyecto Existente (Ruta B)**.
+   - Si faltan estados del preset en Jira, el wizard pregunta si desea aprobarlos de inmediato (`approved: true`) y los registra en `graph.yaml -> proposed_schema.statuses`.
 5. Ejecutar la ruta elegida:
-   - **Ruta A — Proyecto Nuevo:** `plan-cli init` crea `project.yaml`, `docs/`, `backlog/`, `triage/reports/` y un `triage/graph.yaml` vacío. Si el humano aprobó elementos en `proposed_schema` (`approved: true`), ejecutar:
+   - **Ruta A — Proyecto Nuevo:** `plan-cli init` crea `project.yaml`, `docs/`, `backlog/`, `triage/reports/` y `triage/graph.yaml` con los estados faltantes propuestos. Si el humano aprobó estados/tipos/links en `proposed_schema` (`approved: true`), aplicarlos directamente desde el onboarding con:
      ```bash
+     plan-cli init --project <KEY> --apply-schema
+     # o, tras el init:
      plan-cli sync --project <KEY>
      ```
-     para crear los tipos/links aprobados y refrescar `triage/jira-schema.json`.
+     Esto crea los estados faltantes en Jira, los conecta al workflow activo con transiciones globales, crea tipos/links aprobados y refresca `triage/jira-schema.json`.
    - **Ruta B — Proyecto Existente:** descargar todos los tickets existentes con parent, etiquetas e issuelinks:
      ```bash
      plan-cli pull --all --project <KEY>

@@ -1,0 +1,74 @@
+project_key: SBX
+project_id: '10207'
+name: Test Planning CLI
+jira_profile: default
+package: scrum-standard
+hierarchy:
+  - level: 1
+    type: Epic
+    id_prefix: EP
+  - level: 2
+    type: Story
+    id_prefix: US
+    parent_type: Epic
+standalone_types:
+  - type: Task
+    id_prefix: TK
+  - type: Bug
+    id_prefix: BG
+  - type: Sub-task
+    id_prefix: ST
+status_mapping:
+  deprecated_status: Cancelled / Won't Do
+  active_or_done_categories:
+    - In Progress
+    - Done
+  categories:
+    To Do:
+      - Backlog
+      - In Refinement
+      - Ready for Dev
+      - To Do
+    In Progress:
+      - In Progress
+      - In Review
+      - Ready for QA
+      - Blocked
+    Done:
+      - Done
+      - Cancelled / Won't Do
+sprint_planning:
+  duration_weeks: 2
+  velocity_points: 15
+  developers_count: 2
+estimation:
+  story:
+    scale:
+      - 1
+      - 2
+      - 3
+      - 5
+      - 8
+      - 13
+    max_points_before_split: 5
+  epic:
+    metrics:
+      - rollup_points
+      - tshirt_size
+      - sprint_range
+  feature:
+    metrics:
+      - rollup_points
+      - tshirt_size
+      - sprint_range
+  task:
+    metric: hours_or_tshirt
+  bug:
+    metric: severity_x_priority
+templates:
+  story_default:
+    acceptance_criteria_format: EARS
+    include_dor: true
+    include_dod: true
+global_context: []
+repo_embedded_docs: []

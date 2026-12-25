@@ -7,7 +7,8 @@ Transformar documentación nueva, modificada o eliminada en un lote local de tic
 ## Precondiciones
 
 - Proyecto inicializado (`project.yaml`, `jira-schema.json`, `graph.yaml`).
-- Archivos `inputs` o rango `git diff` especificado por el usuario.
+- Por defecto `/session-triage` solo requiere `project=<KEY>`: el manifiesto de impacto se autodescubre escaneando `projects/<KEY>/docs/`.
+- `--inputs <archivos...>` y `--git-diff <rango>` son **estrictamente opcionales** y solo se usan si el usuario quiere acotar manualmente el triage a un subconjunto de archivos.
 
 ## Agentes y skills
 
@@ -23,11 +24,17 @@ Transformar documentación nueva, modificada o eliminada en un lote local de tic
 
 ## Secuencia determinista obligatoria
 
-1. **Detección de alcance e impacto**:
+1. **Detección de alcance e impacto (autodescubrimiento por defecto)**:
    ```bash
+   plan-cli diff-impact --project <KEY>
+   ```
+   Sin flags, el CLI escanea automáticamente **todos** los archivos nuevos, modificados y eliminados en `projects/<KEY>/docs/` y emite el manifiesto JSON de impacto.
+   Los parámetros `--inputs <archivos...>` y `--git-diff <rango>` son **estrictamente opcionales** y solo deben usarse cuando el usuario quiera acotar manualmente el triage a un subconjunto de archivos:
+   ```bash
+   # Opcional: acotar manualmente a archivos/secciones concretos
    plan-cli diff-impact --project <KEY> --inputs <archivos...>
-   # o bien:
-   plan-cli diff-impact --project <KEY> --git-diff <diff>
+   # Opcional: acotar manualmente mediante un rango git diff
+   plan-cli diff-impact --project <KEY> --git-diff <rango>
    ```
    Leer el JSON de manifiesto: archivos nuevos, modificados, eliminados, secciones ancladas y nodos/roles impactados.
 2. **Análisis documental y Índice de Triage**: invocar `doc-analyst` para leer el manifiesto y `project.yaml.global_context`. Debe emitir **primero y obligatoriamente el Índice de Triage** (tickets a crear, actualizar y deprecar, con fuentes N:1 por rol) antes de redactar tickets individuales.

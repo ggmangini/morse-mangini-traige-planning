@@ -1,0 +1,243 @@
+{
+  "issue_types": [
+    {
+      "id": "10235",
+      "name": "Subtask",
+      "hierarchy_level": 0,
+      "subtask": true,
+      "custom": true
+    },
+    {
+      "id": "10236",
+      "name": "Epic",
+      "hierarchy_level": 1,
+      "subtask": false,
+      "custom": true
+    },
+    {
+      "id": "10237",
+      "name": "Story",
+      "hierarchy_level": 0,
+      "subtask": false,
+      "custom": true
+    },
+    {
+      "id": "10238",
+      "name": "Bug",
+      "hierarchy_level": 0,
+      "subtask": false,
+      "custom": true
+    },
+    {
+      "id": "10239",
+      "name": "Task",
+      "hierarchy_level": 0,
+      "subtask": false,
+      "custom": true
+    }
+  ],
+  "custom_fields": [
+    {
+      "id": "customfield_10000",
+      "name": "Development",
+      "type": "any",
+      "custom": true
+    },
+    {
+      "id": "customfield_10001",
+      "name": "Team",
+      "type": "team",
+      "custom": true
+    },
+    {
+      "id": "customfield_10016",
+      "name": "Story point estimate",
+      "type": "number",
+      "custom": true
+    },
+    {
+      "id": "customfield_10019",
+      "name": "Rank",
+      "type": "any",
+      "custom": true
+    },
+    {
+      "id": "customfield_10020",
+      "name": "Sprint",
+      "type": "array",
+      "custom": true
+    },
+    {
+      "id": "customfield_10021",
+      "name": "Flagged",
+      "type": "array",
+      "custom": true
+    },
+    {
+      "id": "customfield_10015",
+      "name": "Start date",
+      "type": "date",
+      "custom": true
+    },
+    {
+      "id": "customfield_10017",
+      "name": "Issue color",
+      "type": "string",
+      "custom": true
+    }
+  ],
+  "statuses": [
+    {
+      "id": "10173",
+      "name": "To Do",
+      "statusCategory": {
+        "id": "2",
+        "key": "new",
+        "name": "To Do"
+      }
+    },
+    {
+      "id": "10232",
+      "name": "In Refinement",
+      "statusCategory": {
+        "id": "2",
+        "key": "new",
+        "name": "To Do"
+      }
+    },
+    {
+      "id": "10233",
+      "name": "Ready for Dev",
+      "statusCategory": {
+        "id": "2",
+        "key": "new",
+        "name": "To Do"
+      }
+    },
+    {
+      "id": "10234",
+      "name": "In Review",
+      "statusCategory": {
+        "id": "4",
+        "key": "indeterminate",
+        "name": "In Progress"
+      }
+    },
+    {
+      "id": "10235",
+      "name": "Ready for QA",
+      "statusCategory": {
+        "id": "4",
+        "key": "indeterminate",
+        "name": "In Progress"
+      }
+    },
+    {
+      "id": "10237",
+      "name": "Cancelled / Won't Do",
+      "statusCategory": {
+        "id": "3",
+        "key": "done",
+        "name": "Done"
+      }
+    },
+    {
+      "id": "3",
+      "name": "In Progress",
+      "statusCategory": {
+        "id": "4",
+        "key": "indeterminate",
+        "name": "In Progress"
+      }
+    },
+    {
+      "id": "10174",
+      "name": "Done",
+      "statusCategory": {
+        "id": "3",
+        "key": "done",
+        "name": "Done"
+      }
+    },
+    {
+      "id": "10231",
+      "name": "Backlog",
+      "statusCategory": {
+        "id": "2",
+        "key": "new",
+        "name": "To Do"
+      }
+    },
+    {
+      "id": "10236",
+      "name": "Blocked",
+      "statusCategory": {
+        "id": "4",
+        "key": "indeterminate",
+        "name": "In Progress"
+      }
+    }
+  ],
+  "issue_link_types": [
+    {
+      "id": "10000",
+      "name": "Blocks",
+      "inward": "is blocked by",
+      "outward": "blocks"
+    },
+    {
+      "id": "10001",
+      "name": "Cloners",
+      "inward": "is cloned by",
+      "outward": "clones"
+    },
+    {
+      "id": "10103",
+      "name": "Discovery - Connected",
+      "inward": "is connected to",
+      "outward": "connects to"
+    },
+    {
+      "id": "10002",
+      "name": "Duplicate",
+      "inward": "is duplicated by",
+      "outward": "duplicates"
+    },
+    {
+      "id": "10072",
+      "name": "Polaris datapoint work item link",
+      "inward": "added to idea",
+      "outward": "is idea for"
+    },
+    {
+      "id": "10071",
+      "name": "Polaris merge work item link",
+      "inward": "merged into",
+      "outward": "merged from"
+    },
+    {
+      "id": "10070",
+      "name": "Polaris work item link",
+      "inward": "is implemented by",
+      "outward": "implements"
+    },
+    {
+      "id": "10037",
+      "name": "Problem/Incident",
+      "inward": "is caused by",
+      "outward": "causes"
+    },
+    {
+      "id": "10003",
+      "name": "Relates",
+      "inward": "relates to",
+      "outward": "relates to"
+    },
+    {
+      "id": "10104",
+      "name": "Tests",
+      "inward": "tests",
+      "outward": "is tested by"
+    }
+  ]
+}

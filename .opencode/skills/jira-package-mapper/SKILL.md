@@ -32,6 +32,13 @@ Validar que los objetos, la jerarquía, los estados y las relaciones propuestas 
    - `active_or_done_categories` incluye las categorías que disparan alerta HITL.
 4. Al deprecar/cancelar: nunca borrar el ticket; usar el `deprecated_status` configurado, Story Points `0` y comentario de justificación (lo ejecuta `plan-cli sync`).
 
+## Aprovisionamiento de estados faltantes del paquete
+
+- Los presets (`scrum-standard`, `product-feature`, `maintenance-support`) definen estados con `name`, `category` (`To Do` / `In Progress` / `Done`) y `description`.
+- Comparar case-insensitive los estados del preset contra `jira-schema.json.statuses`. Los ausentes (incluido `Cancelled / Won't Do` en categoría `Done`) se registran en `graph.yaml -> proposed_schema.statuses` con `approved: false` hasta que el humano los apruebe en HITL.
+- `project.yaml -> status_mapping.categories` conserva la unión de estados del preset (mapeados a su categoría base) más cualquier estado extra ya existente en Jira; `deprecated_status` puede ser `Cancelled / Won't Do` aunque esté pendiente de creación.
+- Al aprobar (`approved: true`) y aplicar el esquema (`plan-cli init --apply-schema` o `plan-cli sync`), Jira crea los estados faltantes por categoría REST (`TODO`, `IN_PROGRESS`, `DONE`) y los conecta al workflow Team-managed con transiciones globales para permitir `transitionIssue`; luego se refresca `jira-schema.json`.
+
 ## Validación de tipos y campos
 
 - Contrastar `node.type` con `project.yaml.hierarchy` y `standalone_types`; si un tipo requerido por el diseño no existe en `jira-schema.json`, registrarlo en `proposed_schema.issue_types` con `name`, `hierarchy_level` y `approved: false`.
@@ -51,6 +58,11 @@ proposed_schema:
     - name: "Implements"
       inward: "is implemented by"
       outward: "implements"
+      approved: false
+  statuses:
+    - name: "Cancelled / Won't Do"
+      category: "Done"
+      description: "Requerimiento deprecado o descartado que no se ejecutará; se conserva con Story Points en 0 para trazabilidad."
       approved: false
 ```
 
