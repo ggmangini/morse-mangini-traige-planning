@@ -46,6 +46,11 @@ Dar de alta un proyecto aislado en el workspace local, validar conectividad y es
      plan-cli sync --project <KEY>
      ```
      Esto crea los estados faltantes en Jira, los conecta al workflow activo con transiciones globales, crea tipos/links aprobados y refresca `triage/jira-schema.json`.
+     Si la conexión del workflow falla, los estados pendientes permanecen en `proposed_schema.statuses` para reintentar con:
+     ```bash
+     plan-cli apply-schema --project <KEY>
+     # o plan-cli sync --project <KEY>
+     ```
    - **Ruta B — Proyecto Existente:** descargar todos los tickets existentes con parent, etiquetas e issuelinks:
      ```bash
      plan-cli pull --all --project <KEY>
