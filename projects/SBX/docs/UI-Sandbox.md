@@ -2,7 +2,7 @@
 
 ## 1. Modal de Tarjeta y Estados de Respuesta {#modal-checkout}
 
-Esta especificación visual complementa `FRD-sandbox.md#checkout-completo`.
+Esta especificación visual complementa `docs/frd_sandbox.md#checkout-completo`.
 
 ### Componentes y Reglas Visuales
 - **Formulario de tarjeta:** Campos para titular, número de tarjeta (con máscara automática de 4 dígitos), `MM/AA`, `CVV` y selector de moneda (`MXN` / `USD`).
