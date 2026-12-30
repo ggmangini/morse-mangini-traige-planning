@@ -1,97 +1,113 @@
 ---
 name: ears-criteria
-description: Reglas estrictas para criterios de aceptación EARS, checklist DoR/DoD y Markdown enriquecido.
+description: Reglas estrictas de criterios de aceptación EARS, DoR/DoD y Markdown enriquecido, con aplicabilidad delimitada por tipo de objeto.
 ---
 
 # Skill `ears-criteria`
 
 ## Objetivo
 
-Redactar y validar criterios de aceptación verificables en sintaxis **EARS** (Easy Approach to Requirements Syntax), junto con los checklists de **Definition of Ready (DoR)** y **Definition of Done (DoD)** y el formato Markdown enriquecido que se convierte a ADF en Jira.
+Redactar y validar criterios verificables en sintaxis **EARS** y checklists **DoR/DoD** con formato Markdown enriquecido, delimitando estrictamente qué reglas aplican a cada tipo de objeto Jira.
 
-## Sintaxis EARS obligatoria
+## Ámbito de aplicación (obligatorio)
 
-Cada criterio debe usar uno de estos cinco patrones, en inglés estructural y con el detalle de negocio en el idioma del proyecto:
+- `## Historia de Usuario` (“Como / Quiero / Para”), los 5 patrones EARS granulares, el checklist DoR de historia y `story_points <= 5` aplican **EXCLUSIVAMENTE a `type: "Story"`**.
+- `Epic` (3 variantes), `Feature`, `Task` (4 variantes), `Bug` y `Sub-task` **NO** deben redactarse con narrativa de User Story ni con EARS granulares de historia; cada uno usa su plantilla y criterios propios.
+- El formato Markdown enriquecido (`H2`/`H3`, negritas, itálicas, `<u>subrayados</u>`, tablas, listas, código) aplica a todos los tipos.
+
+## Sintaxis EARS obligatoria (solo `type: "Story"`)
 
 | Tipo | Patrón | Cuándo usarlo |
 | --- | --- | --- |
-| **Ubiquitous** | `The system shall <comportamiento>.` | Comportamiento permanente y siempre aplicable. |
-| **Event-driven** | `When <evento/disparador>, the system shall <comportamiento>.` | Reacción a un evento o acción concreta. |
-| **State-driven** | `While <estado>, the system shall <comportamiento>.` | Comportamiento condicionado por un estado persistente. |
-| **Unwanted behavior** | `If <condición no deseada>, then the system shall <comportamiento>.` | Manejo explícito de errores, fallos o condiciones indeseadas. |
-| **Optional feature** | `Where <característica opcional>, the system shall <comportamiento>.` | Comportamiento que aplica solo si una capacidad está habilitada. |
+| **Ubiquitous** | `The system shall <comportamiento>.` | Comportamiento permanente. |
+| **Event-driven** | `When <evento>, the system shall <comportamiento>.` | Reacción a un evento. |
+| **State-driven** | `While <estado>, the system shall <comportamiento>.` | Condicionado por un estado. |
+| **Unwanted behavior** | `If <condición no deseada>, then the system shall <comportamiento>.` | Errores, fallos o condiciones indeseadas. |
+| **Optional feature** | `Where <característica>, the system shall <comportamiento>.` | Capacidad opcional habilitada. |
 
-### Reglas estrictas
+### Reglas estrictas para Story
 
-- Un criterio = un comportamiento observable y verificable. No agrupar múltiples comportamientos en una viñeta.
-- Usar verbos verificables (`shall`, calcular, enviar, rechazar, mostrar, registrar); prohibir verbos ambiguos como "manejar bien", "optimizar" o "soportar correctamente".
-- Incluir datos concretos, límites, estados, códigos de error y resultados esperados cuando la fuente los defina.
-- No inventar reglas ausentes de las fuentes. Si falta información, marcarlo como gap explícito en el Índice de Triage o en DoR, no rellenarlo con suposiciones.
-- Mantener trazabilidad a las fuentes mediante el bloque `<!-- source: functional -->` o el rol que corresponda.
-- Los criterios de aceptación deben poder convertirse a pruebas automatizadas o pasos de QA sin contexto adicional.
-- Cuando exista una regla de idempotencia, reintento, timeout o condición de error, incluir obligatoriamente un criterio **Unwanted behavior**.
-
-### Ejemplo
+- Un criterio = un comportamiento observable y verificable; evitar verbos ambiguos.
+- Incluir datos concretos, límites, estados y resultados esperados de las fuentes.
+- No inventar reglas: si falta información, registrar gap mecánico trazable (`GAP-01`, ...) en el Índice de Triage o en DoR. **Regla mecánica de gaps:** nunca rellenar un dato ausente con suposiciones; el gap bloquea `harness:ready`.
+- Mantener trazabilidad con `<!-- source: functional -->` en `## Criterios de Aceptación (EARS)`.
+- Si hay idempotencia, reintento, timeout o error, incluir obligatoriamente **Unwanted behavior**.
+- Cada Story debe incluir **Contract Matrix First** con las 5 columnas obligatorias (`Contrato / Interfaz`, `Entrada / Disparador`, `Salida / Estado`, `Invariante / Regla`, `Evidencia / Nodo dueño`) y evitar disyunciones ambiguas (`200 o 400`, `sugerido`, `TODO`, `TBD`).
+- **Frontera estricta de DoD:** el DoD solo puede afirmar trabajo/artefactos propiedad de la propia Story; las precondiciones de otros nodos van en EARS/Contract Matrix y en relaciones `Blocks`.
 
 ```markdown
+## Contratos e Interfaces
+| Contrato / Interfaz | Entrada / Disparador | Salida / Estado | Invariante / Regla | Evidencia / Nodo dueño |
+| --- | --- | --- | --- | --- |
+| `POST /inventario/movimientos` | Confirmación de movimiento de bodega | Estado `registrado` observable | Idempotente por `clave_movimiento` | Prueba de integración del nodo |
+
 ## Criterios de Aceptación (EARS)
 <!-- source: functional -->
-- **When** el usuario envía el formulario de pago con datos válidos, **the system shall** enviar una clave de idempotencia única al procesador.
-- **While** el pago está en estado `pending`, **the system shall** impedir un segundo cobro para la misma orden.
-- **If** ocurre un timeout de red, **then the system shall** reintentar con la misma clave sin generar doble cobro.
-- **Where** el método de pago es tarjeta guardada, **the system shall** solicitar confirmación explícita del usuario.
-- **The system shall** registrar la respuesta del procesador con su identificador de transacción.
+- **When** el usuario confirma un movimiento de inventario con datos válidos, **the system shall** registrar una clave de idempotencia única.
+- **While** el movimiento está en estado `pendiente`, **the system shall** impedir un segundo descuento de stock para la misma orden.
+- **If** ocurre un timeout de red, **then the system shall** reintentar con la misma clave sin duplicar el movimiento.
+- **Where** la ubicación es de cuarentena, **the system shall** solicitar confirmación explícita del responsable.
 ```
 
-## Checklist verificable de Definition of Ready (DoR)
+## DoR/DoD y Story Points (solo `type: "Story"`)
 
-| Verificación | Criterio de aceptación de la historia | Evidencia |
+### Checklist DoR de Story
+
+| Verificación | Criterio | Evidencia |
 | --- | --- | --- |
-| Valor y alcance claros | La historia describe un resultado de valor y un alcance acotado | Sección `## Historia de Usuario` |
-| Autocontención | Contiene todas las reglas, datos y lineamientos necesarios para desarrollar sin leer padres ni links | Bloques completos; solo se permiten rutas de `repo_embedded_docs` |
-| Fuentes N:1 mapeadas | Cada requisito proviene de fuentes con rol (`business`, `functional`, `architecture`, `ui`, `qa`, etc.) | `sources` en `graph.yaml` y bloques `<!-- source: <rol> -->` |
-| Reglas de negocio | Matriz de reglas, validaciones, estados y excepciones documentadas | `## Contexto Funcional y Reglas de Negocio` |
-| Arquitectura | Restricciones técnicas, contratos e idempotencia documentados | `## Lineamientos Técnicos y de Arquitectura` |
-| UI/UX | Especificaciones de pantalla, componentes, estados y accesibilidad | `## Especificaciones de UI / UX` |
-| Criterios EARS | Al menos un criterio verificable por comportamiento relevante | `## Criterios de Aceptación (EARS)` |
-| Estimación | Story Points Fibonacci ≤ 5 | Frontmatter `story_points` y `graph.yaml` |
-| Dependencias | `parent` y relaciones `Blocks` / otras modeladas | `graph.yaml` |
-| Dependencias externas | No hay referencias fuera del ticket; solo `repo_embedded_docs` declaradas | `project.yaml` |
+| Valor y alcance | Resultado de valor acotado | `## Historia de Usuario` |
+| Autocontención | Sin dependencia de padres/links (salvo `repo_embedded_docs`) | Cuerpo completo |
+| Fuentes N:1 | Fuentes con rol en `graph.yaml` y bloques `<!-- source: <rol> -->` | `sources` |
+| Reglas de negocio | Reglas, validaciones y excepciones | `## Contexto Funcional y Reglas de Negocio` |
+| Arquitectura | Restricciones técnicas e invariantes | `## Lineamientos Técnicos y de Arquitectura` |
+| UI/UX | Especificaciones visuales y de interacción si aplica | `## Especificaciones de UI / UX` |
+| Criterios EARS | Al menos un criterio EARS por comportamiento | `## Criterios de Aceptación (EARS)` |
+| Estimación | `story_points` en escala Fibonacci configurada y ≤ `max_points_before_split` (por defecto 5) | Frontmatter y `graph.yaml` |
+| Dependencias | `parent` y `Blocks`/relaciones modeladas | `graph.yaml` |
 
-Si cualquier verificación falla, la etiqueta `harness:ready` **no** debe proponerse.
+### Checklist DoD de Story
 
-## Checklist verificable de Definition of Done (DoD)
+- [ ] Criterios EARS implementados y demostrados.
+- [ ] Pruebas unitarias/integración aprobadas, incluidos caminos de error EARS.
+- [ ] Validación funcional en QA.
+- [ ] Documentación técnica/migraciones actualizadas cuando corresponda.
+- [ ] Ticket autocontenido actualizado si cambió una regla.
 
-- [ ] Criterios de aceptación EARS implementados y demostrados.
-- [ ] Pruebas unitarias y de integración aprobadas, incluyendo caminos de error EARS.
-- [ ] Validación funcional en ambiente de QA.
-- [ ] Contratos de API, migraciones y documentación técnica actualizados cuando corresponda.
-- [ ] Sin deuda técnica bloqueante ni comportamientos no cubiertos fuera de alcance.
-- [ ] Ticket autocontenido actualizado si cambió una regla durante la implementación.
-- [ ] `harness:ready` y demás etiquetas reflejan el estado real del ticket.
+Si falta cualquier ítem de DoR, no se propone `harness:ready`.
 
-## Formato rico Markdown obligatorio
+## Matriz de verificación esperada por tipo
 
-Toda descripción de ticket debe renderizarse profesionalmente y convertirse sin pérdida a ADF (`plan-cli sync`):
+| Objeto / variante | ¿Historia de Usuario + EARS granulares? | Frontmatter/métricas esperadas | Secciones/criterios propios | `harness:ready` |
+| --- | --- | --- | --- | --- |
+| **Epic / Feature (contenedor)** | **No** | `tshirt_size`, `rollup_points`, `sprint_range`, bloque gestionado de roll-up | Criterios de capacidad / arquitectónicos y Contract Matrix de 5 columnas | Por álgebra de contenedor: todos los hijos activos `harness:ready` y sin gaps propios → `harness:ready`; algunos listos y otros bloqueados → `harness:partial`; 0 hijos listos → ninguna de las dos. Un contenedor sin `harness:ready` nunca bloquea hijos listos. |
+| **Story** | **Sí, obligatorio** | `story_points` Fibonacci ≤ 5, `execution_order` | Historia de Usuario, contexto funcional, lineamientos técnicos, UI/UX, Contract Matrix, Criterios EARS, DoR, DoD aislado al nodo | Sí si cumple DoR |
+| **Task — `harness:dev`** | **No** | `estimate` (`story_points` solo si `task.metric === "fibonacci"`), `execution_order` | Objetivo técnico, especificación autocontenida, entregables verificables, DoD | Sí si está lista |
+| **Task — `harness:design`** | **No** | `estimate`, `execution_order` | Objetivo de diseño, componentes/estados/assets, entregables/referencias, DoD | Sí si está lista |
+| **Task — `harness:spike`** | **No** | `estimate`, `execution_order` | Pregunta/alcance de investigación, hipótesis/riesgos/restricciones, hallazgos/recomendación/estimación | Sí si está lista |
+| **Task — `workstream:*`** | **No** | `estimate`, `execution_order` (sin `harness` de tipo) | Objetivo operativo/gestión, actividades manuales/responsables, evidencia de cierre | **No** (sin `harness:ready` ni `harness:dev|design|spike`) |
+| **Bug** | **No** | `severity`, `priority`, `estimate_hours` opcional (sin `story_points`) | Resumen/impacto, entorno/pasos, actual vs esperado, contexto técnico, criterios de verificación/DoD | Sí con pasos reproducibles y resultado esperado claros; `harness:dev` opcional |
+| **Sub-task** | **No** | `estimate` (sin duplicar `story_points` del padre) | Objetivo atómico, detalle técnico/operativo autocontenido, criterio de terminación/DoD | Sí si es ejecutable por `harness` |
 
-- Encabezados jerárquicos `##` y `###` (no usar `#` en el cuerpo del ticket).
-- Negritas con `**texto**` e itálicas con `*texto*`.
-- Subrayados explícitos con `<u>texto</u>` (se convierten a la marca `underline` de ADF).
-- Tablas Markdown completas con fila de encabezado y separador (`| --- | --- |`).
-- Listas ordenadas y no ordenadas, y bloques de código con lenguaje (` ```typescript `).
-- Código inline con backticks.
-- No usar HTML distinto de `<u>...</u>`; no usar imágenes externas no autocontenidas.
+## Formato rico Markdown obligatorio (todos los tipos)
 
-### Tabla de ejemplo
+- Encabezados jerárquicos `##` y `###` (no usar `#` en el cuerpo).
+- Negritas `**texto**`, itálicas `*texto*`, subrayados `<u>texto</u>` (marca `underline` de ADF).
+- Tablas Markdown completas con encabezado y separador `| --- | --- |`.
+- Listas ordenadas/no ordenadas y bloques de código con lenguaje (` ```typescript `).
+- Código inline con backticks. No usar HTML distinto de `<u>...</u>`.
+- Mantener bloques `<!-- source: <rol> -->` para edición quirúrgica N:1.
 
-| Campo | Regla | Resultado esperado |
-| --- | --- | --- |
-| `idempotency_key` | única por intento de pago | **Rechazar** duplicados |
-| `timeout` | 30 segundos | *Reintento* con la misma clave |
-| `estado` | <u>pending</u> o `confirmed` | No permitir doble cobro |
+## Prohibición Explícita Anti-Paráfrasis
+
+- *"PROHIBIDO silenciar warnings de `lint-specs` reemplazando términos técnicos, constantes, estados de enum, nombres de componentes o etiquetas de UI de las fuentes por sinónimos, perífrasis o descripciones genéricas."*
+- *"Un warning `SCOPE_BLEED_ACROSS_DAG` solo puede resolverse de dos formas legítimas: (1) eliminando del EARS/DoD del nodo actual la verificación del componente que se construye en otro nodo posterior/bloqueado (dejando en el nodo actual únicamente lo que él mismo implementa), o (2) registrando la relación `Blocks` correspondiente en `graph.yaml` si realmente depende de un nodo previo listo."*
+- *"Un warning `WEAK_RELATION_HIDING_PRECONDITION` se resuelve promoviendo la relación a `Blocks` en `graph.yaml` (con confirmación HITL), jamás difuminando el texto del DoD."*
 
 ## Prohibiciones
 
-- No redactar criterios que dependan de leer el Epic padre, un Feature enlazado o comentarios de Jira.
-- No resumir ni omitir reglas técnicas para acortar el ticket.
-- No proponer `harness:ready` si algún ítem del DoR está incompleto.
+- No exigir ni redactar `## Historia de Usuario`, EARS granulares, DoR de historia ni `story_points <= 5` en objetos distintos de `Story`.
+- No redactar “Como [rol], quiero...” en `Epic`, `Feature`, `Task`, `Bug` o `Sub-task`.
+- No asignar `story_points` directos a `Epic`, `Feature`, `Bug` o `Sub-task` (salvo `0` en cancelación si aplica).
+- No proponer `harness:ready` en Tasks `workstream:*` ni en objetos con gap bloqueante abierto; en contenedores `Epic`/`Feature` se aplica el álgebra de hijos activos (`ready`/`partial`/ninguna).
+- No redactar criterios que dependan de leer el Epic padre, un Feature enlazado o comentarios de Jira (salvo `repo_embedded_docs`).
+- No proponer `harness:ready` en Stories con DoR incompleto ni con errores de `plan-cli lint-specs`.

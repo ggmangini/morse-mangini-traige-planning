@@ -239,5 +239,57 @@
       "inward": "tests",
       "outward": "is tested by"
     }
-  ]
+  ],
+  "boards": [
+    {
+      "id": 68,
+      "name": "SBX board",
+      "type": "simple"
+    }
+  ],
+  "default_board_id": 68,
+  "sprints_snapshot": {
+    "closed": [],
+    "active": [],
+    "future": [
+      {
+        "id": 71,
+        "name": "SBX Iteración 1",
+        "state": "future",
+        "startDate": "2027-01-04T18:00:00.000Z",
+        "endDate": "2027-01-15T18:00:00.000Z"
+      },
+      {
+        "id": 72,
+        "name": "SBX Iteración 2",
+        "state": "future",
+        "startDate": "2027-01-18T18:00:00.000Z",
+        "endDate": "2027-01-29T18:00:00.000Z"
+      }
+    ]
+  },
+  "fields": {
+    "start_date_field_id": "customfield_10015",
+    "due_date_field_id": "duedate",
+    "sprint_field_id": "customfield_10020",
+    "start_date_issue_types": [
+      "Epic",
+      "Story",
+      "Bug",
+      "Task"
+    ],
+    "due_date_issue_types": [
+      "Epic",
+      "Story",
+      "Bug",
+      "Task"
+    ],
+    "sprint_issue_types": [
+      "Subtask",
+      "Epic",
+      "Story",
+      "Bug",
+      "Task"
+    ]
+  }
 }

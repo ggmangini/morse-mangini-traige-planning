@@ -1,17 +1,35 @@
 project_key: SBX
-last_sync: null
+last_sync: '2026-12-30T17:59:21.524Z'
 nodes:
   EP-01:
     type: Epic
     file: backlog/EP-01.md
-    jira_key: null
+    jira_key: SBX-1
     parent: null
-    status: approved
+    status: synced
     rollup_points: 10
     tshirt_size: S
-    sprint_range: Sprint 1
+    sprint_range: SBX Iteración 1
     execution_order: wave-1
-    content_hash: sha256:b2436b8406c52a79ca3be73b269a70f0dde50e4d86c4d6d41b306ce93aa3d386
+    sprint_id: null
+    start_date: '2027-01-04'
+    due_date: '2027-01-15'
+    content_hash: sha256:6a494d687ae617765709a225c6a4981014931accf4a570ef473c470a28037908
+    synced_content_hash: sha256:6a494d687ae617765709a225c6a4981014931accf4a570ef473c470a28037908
+    synced_jira_snapshot:
+      title: Arquitectura base del servicio de pagos
+      labels:
+        - harness:architecture
+        - harness:ready
+        - wave-1
+      story_points: null
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: null
+      start_date: '2027-01-04'
+      due_date: '2027-01-15'
     labels:
       planning:
         - wave-1
@@ -19,429 +37,687 @@ nodes:
         - harness:architecture
         - harness:ready
     sources:
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: qa
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
   EP-02:
     type: Epic
     file: backlog/EP-02.md
-    jira_key: null
+    jira_key: SBX-2
     parent: null
-    status: approved
+    status: synced
     rollup_points: 13
     tshirt_size: S
-    sprint_range: Sprint 2 - Sprint 3
+    sprint_range: SBX Iteración 2
     execution_order: wave-2
-    content_hash: sha256:6a2ba6512915ce508722300fe90a86bcd50e2f8c004683764a97cdde1539ffa1
+    sprint_id: null
+    start_date: '2027-01-18'
+    due_date: '2027-01-29'
+    content_hash: sha256:76b90797100b77531929e7acfa07bcc520afe2dad0cdb46d74f0dcb593afc851
+    synced_content_hash: sha256:76b90797100b77531929e7acfa07bcc520afe2dad0cdb46d74f0dcb593afc851
+    synced_jira_snapshot:
+      title: Checkout, autorización, captura y conciliación
+      labels:
+        - harness:partial
+        - wave-2
+      story_points: null
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: null
+      start_date: '2027-01-18'
+      due_date: '2027-01-29'
     labels:
       planning:
         - wave-2
       harness:
-        - harness:ready
+        - harness:partial
     sources:
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: functional
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: architecture
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: qa
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/UI-Sandbox.md#1-modal-de-tarjeta-y-estados-de-respuesta-modal-checkout
+      - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
         hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
-      - path: docs/UI-Sandbox.md#1-modal-de-tarjeta-y-estados-de-respuesta-modal-checkout
+      - path: docs/UI-Sandbox.md#modal-checkout
         role: qa
         hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
   EP-03:
     type: Epic
     file: backlog/EP-03.md
-    jira_key: null
+    jira_key: SBX-3
     parent: null
-    status: approved
+    status: synced
     rollup_points: 8
     tshirt_size: S
-    sprint_range: Sprint 2 - Sprint 3
+    sprint_range: null
     execution_order: wave-2
-    content_hash: sha256:c3cc35f1445d5f255feaa8a23b3f3e91cdcf2d188228cade5b29707a8098d6c2
+    sprint_id: null
+    start_date: null
+    due_date: null
+    content_hash: sha256:373f1786b317533d67f778b5ae3fa053de024788105d62d402b5308a912375a1
+    synced_content_hash: sha256:373f1786b317533d67f778b5ae3fa053de024788105d62d402b5308a912375a1
+    synced_jira_snapshot:
+      title: Reembolsos parciales y totales
+      labels:
+        - wave-2
+      story_points: null
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: null
+      start_date: null
+      due_date: null
     labels:
       planning:
         - wave-2
       harness: []
     sources:
-      - path: docs/frd_sandbox.md#3-reembolsos-parciales-y-totales-refunds-flow
+      - path: docs/frd_sandbox.md#refunds-flow
         role: functional
         hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
-      - path: docs/frd_sandbox.md#3-reembolsos-parciales-y-totales-refunds-flow
+      - path: docs/frd_sandbox.md#refunds-flow
         role: business
         hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
-      - path: docs/frd_sandbox.md#3-reembolsos-parciales-y-totales-refunds-flow
+      - path: docs/frd_sandbox.md#refunds-flow
         role: qa
         hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/UI-Sandbox.md#2-panel-de-reembolsos-en-backoffice-refunds-ui
+      - path: docs/UI-Sandbox.md#refunds-ui
         role: ui
         hash: sha256:974dc81edbe157aea285c3ec9b9114da5f50ed098f6669ba6c1a14dbe818afd3
-      - path: docs/UI-Sandbox.md#2-panel-de-reembolsos-en-backoffice-refunds-ui
+      - path: docs/UI-Sandbox.md#refunds-ui
         role: qa
         hash: sha256:974dc81edbe157aea285c3ec9b9114da5f50ed098f6669ba6c1a14dbe818afd3
   US-01:
     type: Story
     file: backlog/US-01.md
-    jira_key: null
+    jira_key: SBX-4
     parent: EP-01
-    status: approved
+    status: synced
     story_points: 3
     execution_order: wave-1
-    content_hash: sha256:44e6d5e83dd79d215d436665ef9d9300d061736ce1675fda29e8232317586bc6
+    sprint_id: SP-01
+    content_hash: sha256:d2d7b9cfa18477d7971e145059599a73c600a45368b80e01ac3e037c0ed91b5e
+    synced_content_hash: sha256:d2d7b9cfa18477d7971e145059599a73c600a45368b80e01ac3e037c0ed91b5e
+    synced_jira_snapshot:
+      title: Migración de esquema `payment_intents` e `idempotency_keys`
+      labels:
+        - harness:ready
+        - wave-1
+      story_points: 3
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-01
+      start_date: null
+      due_date: null
     labels:
       planning:
         - wave-1
       harness:
         - harness:ready
     sources:
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: qa
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
   US-02:
     type: Story
     file: backlog/US-02.md
-    jira_key: null
+    jira_key: SBX-5
     parent: EP-01
-    status: approved
+    status: synced
     story_points: 5
+    execution_order: wave-3
+    sprint_id: SP-01
+    content_hash: sha256:8381e782f613cc37307ee092d7ec6f8ff554ef6d3c8fd0d3251fbaf6dd793aca
+    synced_content_hash: sha256:8381e782f613cc37307ee092d7ec6f8ff554ef6d3c8fd0d3251fbaf6dd793aca
+    synced_jira_snapshot:
+      title: Middleware de idempotencia y lock distribuido Redis
+      labels:
+        - harness:ready
+        - wave-3
+      story_points: 5
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-01
+      start_date: null
+      due_date: null
+    labels:
+      planning:
+        - wave-3
+      harness:
+        - harness:ready
+    sources:
+      - path: docs/frd_sandbox.md#arquitectura-pagos
+        role: architecture
+        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
+      - path: docs/frd_sandbox.md#arquitectura-pagos
+        role: qa
+        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
+  US-03:
+    type: Story
+    file: backlog/US-03.md
+    jira_key: SBX-6
+    parent: EP-01
+    status: synced
+    story_points: 2
     execution_order: wave-2
-    content_hash: sha256:b19606096d65512972f1305d1099597ea43eed7a5b5408d9e256517cf896c6fe
+    sprint_id: SP-01
+    content_hash: sha256:e11122d55d82fb2b8955b1f40edaed5f9fd83db1c67c0b3b60fd8a8e2daed907
+    synced_content_hash: sha256:e11122d55d82fb2b8955b1f40edaed5f9fd83db1c67c0b3b60fd8a8e2daed907
+    synced_jira_snapshot:
+      title: Auditoría y observabilidad base del servicio de pagos
+      labels:
+        - harness:ready
+        - wave-2
+      story_points: 2
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-01
+      start_date: null
+      due_date: null
     labels:
       planning:
         - wave-2
       harness:
         - harness:ready
     sources:
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
-        role: qa
-        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-  US-03:
-    type: Story
-    file: backlog/US-03.md
-    jira_key: null
-    parent: EP-01
-    status: approved
-    story_points: 2
-    execution_order: independent
-    content_hash: sha256:b2141d9fc9cc166bc77dce46c500afb643b265872edf993e4e1a4f517ebe915c
-    labels:
-      planning:
-        - independent
-      harness:
-        - harness:ready
-    sources:
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
-        role: architecture
-        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: qa
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
   US-04:
     type: Story
     file: backlog/US-04.md
-    jira_key: null
+    jira_key: SBX-7
     parent: EP-02
-    status: approved
+    status: synced
     story_points: 3
-    execution_order: wave-3
-    content_hash: sha256:dd14c6c169216e63e7f68984c536c661fe6b60ed97c94339818c5564a440776c
+    execution_order: wave-4
+    sprint_id: SP-02
+    content_hash: sha256:a2e1afb5cdd8aeb2c62fb3fc6a8efffec623492901b3d5c5012400167f677407
+    synced_content_hash: sha256:a2e1afb5cdd8aeb2c62fb3fc6a8efffec623492901b3d5c5012400167f677407
+    synced_jira_snapshot:
+      title: Formulario de tarjeta y pre-validación del cobro
+      labels:
+        - harness:ready
+        - wave-4
+      story_points: 3
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-02
+      start_date: null
+      due_date: null
     labels:
       planning:
-        - wave-3
+        - wave-4
       harness:
         - harness:ready
     sources:
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: functional
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: qa
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
       - path: docs/frd_sandbox.md#2-1-captura-y-pre-validacion-de-pago
         role: functional
         hash: sha256:c3b724b0a9c951bd1c6bed6caea4128b5b15710e8084d109a001772dd635fc91
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/UI-Sandbox.md#1-modal-de-tarjeta-y-estados-de-respuesta-modal-checkout
+      - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
         hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
   US-05:
     type: Story
     file: backlog/US-05.md
-    jira_key: null
+    jira_key: SBX-8
     parent: EP-02
-    status: approved
+    status: synced
     story_points: 5
-    execution_order: wave-4
-    content_hash: sha256:b1b30c57bf31d8c5aa2d08e79a3d7a6e4dd1ca63592170c5799564eb2e38d835
+    execution_order: wave-5
+    sprint_id: null
+    content_hash: sha256:7536e4b9dae6724ff911b02ba245f57de722ecc4b6bde242a0d5d4ddf470ec9c
+    synced_content_hash: sha256:7536e4b9dae6724ff911b02ba245f57de722ecc4b6bde242a0d5d4ddf470ec9c
+    synced_jira_snapshot:
+      title: Autorización idempotente del cobro con reintento ante timeout
+      labels:
+        - wave-5
+      story_points: 5
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-02
+      start_date: null
+      due_date: null
     labels:
       planning:
-        - wave-4
-      harness:
-        - harness:ready
+        - wave-5
+      harness: []
     sources:
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: functional
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: qa
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
       - path: docs/frd_sandbox.md#2-2-autorizacion-y-captura-idempotente
         role: functional
         hash: sha256:bd6ec356dbf18df55b245e96ccc2574034e01e2f11427fef348bfb3373c9d9d2
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/UI-Sandbox.md#1-modal-de-tarjeta-y-estados-de-respuesta-modal-checkout
+      - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
         hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
   US-06:
     type: Story
     file: backlog/US-06.md
-    jira_key: null
+    jira_key: SBX-9
     parent: EP-02
-    status: approved
+    status: synced
     story_points: 2
-    execution_order: wave-5
-    content_hash: sha256:62e5736ee2b3f943ea5f466cc3128271bad5924c304664988bbb33103086df27
+    execution_order: wave-6
+    sprint_id: null
+    content_hash: sha256:4bcbcd76d0e6bb273377c7015cb9d677df02b53ebfea3926dfe4b6ed7afd552c
+    synced_content_hash: sha256:4bcbcd76d0e6bb273377c7015cb9d677df02b53ebfea3926dfe4b6ed7afd552c
+    synced_jira_snapshot:
+      title: Captura diferida de tarjeta tokenizada y estado `authorized`
+      labels:
+        - wave-6
+      story_points: 2
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-02
+      start_date: null
+      due_date: null
     labels:
       planning:
-        - wave-5
-      harness:
-        - harness:ready
+        - wave-6
+      harness: []
     sources:
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: functional
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
+      - path: docs/frd_sandbox.md#checkout-completo
         role: qa
         hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
       - path: docs/frd_sandbox.md#2-2-autorizacion-y-captura-idempotente
         role: functional
         hash: sha256:bd6ec356dbf18df55b245e96ccc2574034e01e2f11427fef348bfb3373c9d9d2
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
+      - path: docs/frd_sandbox.md#arquitectura-pagos
         role: architecture
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/UI-Sandbox.md#1-modal-de-tarjeta-y-estados-de-respuesta-modal-checkout
+      - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
         hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
   US-07:
     type: Story
     file: backlog/US-07.md
-    jira_key: null
+    jira_key: SBX-10
     parent: EP-02
-    status: approved
-    story_points: 3
-    execution_order: wave-3
-    content_hash: sha256:ec3a9a06c591892cf643130569e690c66bdfd1aed5bc9e8be2deb582718fcf6a
-    labels:
-      planning:
-        - wave-3
-      harness: []
-    sources:
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
-        role: functional
-        hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#2-flujo-de-checkout-autorizacion-captura-y-reintentos-checkout-completo
-        role: qa
-        hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
-      - path: docs/frd_sandbox.md#2-3-conciliacion-asincrona-por-webhook
-        role: functional
-        hash: sha256:bef3a8ac4cde4e24235d94bf39af7a401cd396faf5cd2e477560a2897d14f256
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
-        role: architecture
-        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-      - path: docs/UI-Sandbox.md#1-modal-de-tarjeta-y-estados-de-respuesta-modal-checkout
-        role: ui
-        hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
-  US-08:
-    type: Story
-    file: backlog/US-08.md
-    jira_key: null
-    parent: EP-03
-    status: approved
-    story_points: 5
-    execution_order: wave-3
-    content_hash: sha256:2b6b7ebd9e3eb35d4af7dd93f2a96664edc9cd2a9385fb70095b6de7ba0b4b05
-    labels:
-      planning:
-        - wave-3
-      harness: []
-    sources:
-      - path: docs/frd_sandbox.md#3-reembolsos-parciales-y-totales-refunds-flow
-        role: functional
-        hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
-      - path: docs/frd_sandbox.md#3-reembolsos-parciales-y-totales-refunds-flow
-        role: business
-        hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
-      - path: docs/frd_sandbox.md#3-reembolsos-parciales-y-totales-refunds-flow
-        role: qa
-        hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
-      - path: docs/frd_sandbox.md#1-arquitectura-base-del-servicio-de-pagos-arquitectura-pagos
-        role: architecture
-        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
-  US-09:
-    type: Story
-    file: backlog/US-09.md
-    jira_key: null
-    parent: EP-03
-    status: approved
+    status: synced
     story_points: 3
     execution_order: wave-4
-    content_hash: sha256:38937a9078195679af8227e2a9c6081e275a9d995ead5c3d733a8b24e21b155b
+    sprint_id: null
+    content_hash: sha256:812fbba9207c64a7253c8b2091decd529254f3135c2a65d320ddaf7064e69b72
+    synced_content_hash: sha256:812fbba9207c64a7253c8b2091decd529254f3135c2a65d320ddaf7064e69b72
+    synced_jira_snapshot:
+      title: Webhook de conciliación asíncrona con firma HMAC-SHA256
+      labels:
+        - wave-4
+      story_points: 3
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-02
+      start_date: null
+      due_date: null
     labels:
       planning:
         - wave-4
       harness: []
     sources:
-      - path: docs/UI-Sandbox.md#2-panel-de-reembolsos-en-backoffice-refunds-ui
+      - path: docs/frd_sandbox.md#checkout-completo
+        role: functional
+        hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
+      - path: docs/frd_sandbox.md#checkout-completo
+        role: qa
+        hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
+      - path: docs/frd_sandbox.md#2-3-conciliacion-asincrona-por-webhook
+        role: functional
+        hash: sha256:bef3a8ac4cde4e24235d94bf39af7a401cd396faf5cd2e477560a2897d14f256
+      - path: docs/frd_sandbox.md#arquitectura-pagos
+        role: architecture
+        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
+  US-08:
+    type: Story
+    file: backlog/US-08.md
+    jira_key: SBX-11
+    parent: EP-03
+    status: synced
+    story_points: 5
+    execution_order: wave-4
+    sprint_id: null
+    content_hash: sha256:ba554d1ef3007b633b35034c54a07076b9a146da22bd39b029fd8940631a4f82
+    synced_content_hash: sha256:ba554d1ef3007b633b35034c54a07076b9a146da22bd39b029fd8940631a4f82
+    synced_jira_snapshot:
+      title: 'Reembolsos parciales y totales: motor de reglas y saldo'
+      labels:
+        - wave-4
+      story_points: 5
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-03
+      start_date: null
+      due_date: null
+    labels:
+      planning:
+        - wave-4
+      harness: []
+    sources:
+      - path: docs/frd_sandbox.md#refunds-flow
+        role: functional
+        hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
+      - path: docs/frd_sandbox.md#refunds-flow
+        role: business
+        hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
+      - path: docs/frd_sandbox.md#refunds-flow
+        role: qa
+        hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
+      - path: docs/frd_sandbox.md#arquitectura-pagos
+        role: architecture
+        hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
+  US-09:
+    type: Story
+    file: backlog/US-09.md
+    jira_key: SBX-12
+    parent: EP-03
+    status: synced
+    story_points: 3
+    execution_order: wave-5
+    sprint_id: null
+    content_hash: sha256:17ce4ea232bcff2c036544d0f7822158ce564a7cd02b7e7f6cb9767326e661b3
+    synced_content_hash: sha256:17ce4ea232bcff2c036544d0f7822158ce564a7cd02b7e7f6cb9767326e661b3
+    synced_jira_snapshot:
+      title: Panel de Reembolsos en Backoffice
+      labels:
+        - wave-5
+      story_points: 3
+      estimate: null
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: EP-03
+      start_date: null
+      due_date: null
+    labels:
+      planning:
+        - wave-5
+      harness: []
+    sources:
+      - path: docs/UI-Sandbox.md#refunds-ui
         role: ui
         hash: sha256:974dc81edbe157aea285c3ec9b9114da5f50ed098f6669ba6c1a14dbe818afd3
-      - path: docs/UI-Sandbox.md#2-panel-de-reembolsos-en-backoffice-refunds-ui
+      - path: docs/UI-Sandbox.md#refunds-ui
         role: qa
         hash: sha256:974dc81edbe157aea285c3ec9b9114da5f50ed098f6669ba6c1a14dbe818afd3
-      - path: docs/frd_sandbox.md#3-reembolsos-parciales-y-totales-refunds-flow
+      - path: docs/frd_sandbox.md#refunds-flow
         role: functional
         hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
   TK-01:
     type: Task
     file: backlog/TK-01.md
-    jira_key: null
+    jira_key: SBX-13
     parent: null
-    status: approved
+    status: synced
     estimate: 8h
     execution_order: independent
-    content_hash: sha256:5bd85b7dd2367469a119cfecbb86188d6f63f9317617fe48d9d55c283a0e60b2
+    sprint_id: SP-01
+    content_hash: sha256:59c62a983cd45f63173a63a01efa55660c6e0b48f2826f3e884f30924d4c4d4b
+    synced_content_hash: sha256:59c62a983cd45f63173a63a01efa55660c6e0b48f2826f3e884f30924d4c4d4b
+    synced_jira_snapshot:
+      title: Alta manual de cuenta comercial, KYC/AML y credenciales live
+      labels:
+        - independent
+        - workstream:manual-config
+      story_points: null
+      estimate: 8h
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: null
+      start_date: null
+      due_date: null
     labels:
       planning:
         - workstream:manual-config
         - independent
       harness: []
     sources:
-      - path: docs/frd_sandbox.md#4-alta-manual-de-cuenta-comercial-cumplimiento-y-credenciales-live-config-manual-merchant
+      - path: docs/frd_sandbox.md#config-manual-merchant
         role: business
         hash: sha256:7e9146777a32fa05144bbf784685e0e65f72ce01a18b157ec37d4f10aeb93cf1
-      - path: docs/frd_sandbox.md#4-alta-manual-de-cuenta-comercial-cumplimiento-y-credenciales-live-config-manual-merchant
+      - path: docs/frd_sandbox.md#config-manual-merchant
         role: functional
         hash: sha256:7e9146777a32fa05144bbf784685e0e65f72ce01a18b157ec37d4f10aeb93cf1
   TK-02:
     type: Task
     file: backlog/TK-02.md
-    jira_key: null
+    jira_key: SBX-14
     parent: null
-    status: approved
+    status: synced
     estimate: 4h
-    execution_order: independent
-    content_hash: sha256:185c5730bbadc35e17a26452ef8c7747fadd19e2c4a401a23e16f7dbdafeefbe
+    execution_order: wave-2
+    sprint_id: SP-01
+    content_hash: sha256:f9639bf0776d2dbca832df1ee2a4bf3bc9e1c534f9a79c2d892d88187e1fc027
+    synced_content_hash: sha256:f9639bf0776d2dbca832df1ee2a4bf3bc9e1c534f9a79c2d892d88187e1fc027
+    synced_jira_snapshot:
+      title: Coordinación de lanzamiento y ventana de QA
+      labels:
+        - wave-2
+        - workstream:management
+      story_points: null
+      estimate: 4h
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: null
+      start_date: null
+      due_date: null
     labels:
       planning:
         - workstream:management
-        - independent
+        - wave-2
       harness: []
     sources:
-      - path: docs/frd_sandbox.md#5-coordinacion-de-lanzamiento-y-ventana-de-qa-management-launch
+      - path: docs/frd_sandbox.md#management-launch
         role: business
         hash: sha256:ed0140dd80c74761e0552183576da3eb38b51f087bdc52fec68a19329b66466e
-      - path: docs/frd_sandbox.md#5-coordinacion-de-lanzamiento-y-ventana-de-qa-management-launch
+      - path: docs/frd_sandbox.md#management-launch
         role: qa
         hash: sha256:ed0140dd80c74761e0552183576da3eb38b51f087bdc52fec68a19329b66466e
   TK-03:
     type: Task
     file: backlog/TK-03.md
-    jira_key: null
+    jira_key: SBX-15
     parent: null
-    status: approved
+    status: synced
     estimate: 4h
-    execution_order: independent
-    content_hash: sha256:6e8995419dba3af8366af200019f4741f9fe8ced19354e61ecec624ff5ee1109
+    execution_order: wave-1
+    sprint_id: SP-01
+    content_hash: sha256:db4be62be0aae932f730d7bbf0332493a7b6418cc6f3845fe875f59290b75fed
+    synced_content_hash: sha256:db4be62be0aae932f730d7bbf0332493a7b6418cc6f3845fe875f59290b75fed
+    synced_jira_snapshot:
+      title: Tablero de alertas de observabilidad y umbral de tasa de rechazo > 5% en 5 min
+      labels:
+        - wave-1
+        - workstream:manual-config
+      story_points: null
+      estimate: 4h
+      estimate_hours: null
+      severity: null
+      priority: null
+      parent: null
+      start_date: null
+      due_date: null
     labels:
       planning:
         - workstream:manual-config
-        - independent
+        - wave-1
       harness: []
     sources:
-      - path: docs/frd_sandbox.md#5-coordinacion-de-lanzamiento-y-ventana-de-qa-management-launch
+      - path: docs/frd_sandbox.md#management-launch
         role: functional
         hash: sha256:ed0140dd80c74761e0552183576da3eb38b51f087bdc52fec68a19329b66466e
-      - path: docs/frd_sandbox.md#5-coordinacion-de-lanzamiento-y-ventana-de-qa-management-launch
+      - path: docs/frd_sandbox.md#management-launch
         role: qa
         hash: sha256:ed0140dd80c74761e0552183576da3eb38b51f087bdc52fec68a19329b66466e
 relations:
   - from: EP-01
     type: Blocks
     to: EP-02
-    synced: false
+    synced: true
   - from: EP-01
     type: Blocks
     to: EP-03
-    synced: false
+    synced: true
   - from: US-01
     type: Blocks
     to: US-02
-    synced: false
+    synced: true
+  - from: US-01
+    type: Blocks
+    to: US-03
+    synced: true
   - from: US-02
     type: Blocks
     to: US-04
-    synced: false
+    synced: true
   - from: US-04
     type: Blocks
     to: US-05
-    synced: false
+    synced: true
   - from: US-05
     type: Blocks
     to: US-06
-    synced: false
+    synced: true
   - from: US-02
     type: Blocks
     to: US-07
-    synced: false
+    synced: true
   - from: US-02
     type: Blocks
     to: US-08
-    synced: false
+    synced: true
   - from: US-08
     type: Blocks
     to: US-09
-    synced: false
+    synced: true
   - from: US-05
     type: Relates
     to: US-07
-    synced: false
+    synced: true
   - from: US-06
     type: Relates
     to: US-07
-    synced: false
+    synced: true
   - from: TK-01
     type: Relates
     to: TK-02
-    synced: false
+    synced: true
   - from: TK-01
     type: Relates
     to: TK-03
-    synced: false
-  - from: TK-02
-    type: Relates
-    to: TK-03
-    synced: false
+    synced: true
+  - from: US-03
+    type: Blocks
+    to: US-02
+    synced: true
+  - from: US-03
+    type: Blocks
+    to: US-04
+    synced: true
+  - from: US-03
+    type: Blocks
+    to: US-07
+    synced: true
+  - from: US-03
+    type: Blocks
+    to: US-08
+    synced: true
+  - from: TK-03
+    type: Blocks
+    to: TK-02
+    synced: true
+sprints:
+  SP-01:
+    jira_sprint_id: 71
+    number: 1
+    name: SBX Iteración 1
+    state: future
+    source: planned
+    start_date: '2027-01-04'
+    end_date: '2027-01-15'
+    date_override: false
+    goal: null
+    ticket_ids:
+      - US-01
+      - US-02
+      - US-03
+      - TK-01
+      - TK-02
+      - TK-03
+    story_points: 10
+    pending_action: none
+  SP-02:
+    jira_sprint_id: 72
+    number: 2
+    name: SBX Iteración 2
+    state: future
+    source: planned
+    start_date: '2027-01-18'
+    end_date: '2027-01-29'
+    date_override: false
+    goal: null
+    ticket_ids:
+      - US-04
+    story_points: 3
+    pending_action: none
+planning_divergences: []

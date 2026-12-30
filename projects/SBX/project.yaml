@@ -39,8 +39,15 @@ status_mapping:
       - Cancelled / Won't Do
 sprint_planning:
   duration_weeks: 2
-  velocity_points: 15
+  velocity_points: 20
   developers_count: 2
+  board_id: 68
+  date_mode: fixed
+  start_date: '2027-01-04'
+  cadence: workdays
+  naming_pattern: SBX Iteración {n}
+  next_sprint_number: 3
+  include_blocked_in_sprints: false
 estimation:
   story:
     scale:

@@ -1,0 +1,93 @@
+version: 1
+sections:
+  docs/frd_sandbox.md#2-1-captura-y-pre-validacion-de-pago:
+    hash: sha256:c3b724b0a9c951bd1c6bed6caea4128b5b15710e8084d109a001772dd635fc91
+    disposition: capability_driver
+    rationale: Define las reglas de pre-validación de tarjeta, límite de monto y comercio suspendido con sus rechazos, origen de US-04.
+    linked_nodes:
+      - US-04
+  docs/frd_sandbox.md#2-2-autorizacion-y-captura-idempotente:
+    hash: sha256:bd6ec356dbf18df55b245e96ccc2574034e01e2f11427fef348bfb3373c9d9d2
+    disposition: capability_driver
+    rationale: Define POST /api/v1/payments, lock Redis por Idempotency-Key, reintento ante timeout y captura diferida de 72 horas, origen de US-05 y US-06.
+    linked_nodes:
+      - US-05
+      - US-06
+  docs/frd_sandbox.md#2-3-conciliacion-asincrona-por-webhook:
+    hash: sha256:bef3a8ac4cde4e24235d94bf39af7a401cd396faf5cd2e477560a2897d14f256
+    disposition: capability_driver
+    rationale: Define POST /api/v1/webhooks/processor, verificación HMAC-SHA256 y actualización transaccional de payment_intents.status, origen de US-07.
+    linked_nodes:
+      - US-07
+  docs/frd_sandbox.md#arquitectura-pagos:
+    hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
+    disposition: capability_driver
+    rationale: Define la base arquitectónica obligatoria (PostgreSQL 16, Redis, payment_intents, idempotency_keys, middleware de idempotencia, auditoría y webhooks) que origina EP-01 y las historias base.
+    linked_nodes:
+      - EP-01
+      - US-01
+      - US-02
+      - US-03
+  docs/frd_sandbox.md#checkout-completo:
+    hash: sha256:6f9387eb2afc1b63413b19931cbfe761df03123f1bfbcd65abf9fe9f173f1e4e
+    disposition: capability_driver
+    rationale: Agrupa el flujo de checkout, autorización, captura y conciliación asíncrona que origina EP-02 y se descompone en US-04, US-05, US-06 y US-07.
+    linked_nodes:
+      - EP-02
+      - US-04
+      - US-05
+      - US-06
+      - US-07
+  docs/frd_sandbox.md#config-manual-merchant:
+    hash: sha256:7e9146777a32fa05144bbf784685e0e65f72ce01a18b157ec37d4f10aeb93cf1
+    disposition: capability_driver
+    rationale: Define actividades administrativas manuales previas a producción (contrato, CLABE, KYC/AML, credenciales live), origen de TK-01.
+    linked_nodes:
+      - TK-01
+  docs/frd_sandbox.md#frd-sandbox-modulo-de-pagos-reembolsos-y-configuracion-operativa:
+    hash: sha256:34610fd5e219dea2fc5e4576ec3dbbcc7394a818cc322a1b79daf5cab0769248
+    disposition: reference_only
+    rationale: Sección raíz/contenedora del FRD; su contenido operativo se clasifica en las secciones hijas arquitectura-pagos, checkout-completo, refunds-flow, config-manual-merchant y management-launch.
+  docs/frd_sandbox.md#management-launch:
+    hash: sha256:ed0140dd80c74761e0552183576da3eb38b51f087bdc52fec68a19329b66466e
+    disposition: capability_driver
+    rationale: Define coordinación de lanzamiento, revisión de runbooks y confirmación del tablero de alertas con umbral > 5% en 5 minutos, origen de TK-02 y TK-03.
+    linked_nodes:
+      - TK-02
+      - TK-03
+  docs/frd_sandbox.md#refunds-flow:
+    hash: sha256:4414df20ad23518349dfb260104222d147cfdde2ccecd8030931dc1b049a6c93
+    disposition: capability_driver
+    rationale: Define reembolsos parciales y totales sobre transacciones captured, validación de saldo, motivo e idempotencia, origen de EP-03, US-08 y US-09.
+    linked_nodes:
+      - EP-03
+      - US-08
+      - US-09
+  docs/UI-Sandbox.md#componentes-y-reglas-visuales:
+    hash: sha256:24ca524192ca80be2e7b4d13949d9fa048709be124d8c57ff5ef6fe8b94e50d7
+    disposition: contextual_enrichment
+    rationale: Subsección de detalle visual del modal de checkout (formulario, estado pending, insignia authorized y tabla de errores) que enriquece el contexto de US-04, US-05 y US-06 sin originar tickets autónomos.
+    linked_nodes:
+      - US-04
+      - US-05
+      - US-06
+  docs/UI-Sandbox.md#especificacion-ui-ux-checkout-reembolsos-y-estados-de-respuesta:
+    hash: sha256:c8eba44f92549630a104dcd3f7170b38cc7e3a277fbb2b477fd866b393961044
+    disposition: reference_only
+    rationale: Sección raíz/contenedora de la especificación UI/UX; su contenido se clasifica en las secciones modal-checkout, componentes-y-reglas-visuales y refunds-ui.
+  docs/UI-Sandbox.md#modal-checkout:
+    hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
+    disposition: capability_driver
+    rationale: Especifica el modal de tarjeta y el manejo visual de errores de checkout que complementa el flujo de EP-02 y las historias US-04, US-05 y US-06.
+    linked_nodes:
+      - EP-02
+      - US-04
+      - US-05
+      - US-06
+  docs/UI-Sandbox.md#refunds-ui:
+    hash: sha256:974dc81edbe157aea285c3ec9b9114da5f50ed098f6669ba6c1a14dbe818afd3
+    disposition: capability_driver
+    rationale: Especifica el panel de reembolsos en backoffice (Monto original, Reembolsado acumulado, Saldo disponible, reembolso total/parcial y confirmación modal), origen de US-09.
+    linked_nodes:
+      - EP-03
+      - US-09

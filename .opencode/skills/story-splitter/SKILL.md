@@ -19,8 +19,8 @@ Dividir siempre en **rebanadas verticales** que entreguen valor verificable de e
 
 Aplicar en este orden según el contenido de la historia:
 
-1. **Flujo de negocio / pasos del usuario**: separar el camino principal de pasos posteriores con valor propio (ej. captura de tarjeta vs. confirmación y conciliación).
-2. **Variantes de regla**: extraer reglas independientes u opcionales a historias propias (ej. tarjeta guardada, cupón, moneda extranjera).
+1. **Flujo de negocio / pasos del usuario**: separar el camino principal de pasos posteriores con valor propio (ej. registrar entrada de mercancía vs. confirmar ubicación y conciliación de inventario).
+2. **Variantes de regla**: extraer reglas independientes u opcionales a historias propias (ej. ubicación por defecto, lote vencido, unidad de medida alternativa).
 3. **Caminos de error y resiliencia**: separar reintentos, timeouts, idempotencia y cancelaciones cuando representen comportamiento verificable distinto.
 4. **Roles / permisos / canales**: separar actores o canales si tienen criterios de aceptación propios.
 5. **Volumen / operaciones masivas**: extraer procesamiento por lotes o exportaciones de la operación unitaria.
@@ -36,7 +36,9 @@ Si tras cortar una historia todavía supera 5 puntos, repetir el corte hasta que
   - `parent`: el mismo padre que la historia original.
   - `Blocks`: solo cuando una hija realmente bloquee a otra; si son paralelas, no inventar bloqueos.
   - `Relates to`: entre hermanas cuando compartan contexto sin bloqueo.
-- Crear IDs locales nuevos con el prefijo del tipo (`US-XX`) y marcar los nodos como `draft` para revisión HITL.
+- Crear IDs locales nuevos con el `id_prefix` configurado en `project.yaml`/`jira-schema.json` para el tipo (nunca un prefijo fijo de otro proyecto) y marcar los nodos como `draft` para revisión HITL.
+- Cada hija debe conservar la **Contract Matrix First** (5 columnas obligatorias: `Contrato / Interfaz`, `Entrada / Disparador`, `Salida / Estado`, `Invariante / Regla`, `Evidencia / Nodo dueño`), aplicar la **regla mecánica de gaps** (si falta un dato, registrar `GAP-XX`, no inventarlo) y mantener el **DoD aislado al nodo** (sin artefactos de otras historias).
+- Tras dividir, ejecutar `plan-cli lint-specs --project <KEY> --non-interactive --json` y corregir todos los errores antes de continuar.
 - Documentar en el Índice de Triage el mapeo `historia original → historias hijas` y el alcance cubierto por cada una para demostrar cobertura 100 %.
 
 ## Matriz de verificación de corte
@@ -54,15 +56,15 @@ Si tras cortar una historia todavía supera 5 puntos, repetir el corte hasta que
 ## Plantilla de salida del split
 
 ```markdown
-### División obligatoria de US-01 (13 pts)
+### División obligatoria de `<ID_ORIGINAL>` (13 pts)
 
 | Hija propuesta | Alcance vertical | Story Points | Bloqueada por |
 | --- | --- | --- | --- |
-| US-01 | Captura y validación de tarjeta | 5 | independiente |
-| US-02 | Autorización e idempotencia del cobro | 5 | US-01 |
-| US-03 | Confirmación y conciliación de respuesta | 3 | US-02 |
+| `<PREFIX>-01` | Registrar entrada de mercancía en bodega | 5 | independiente |
+| `<PREFIX>-02` | Validar lote y ubicación con idempotencia | 5 | `<PREFIX>-01` |
+| `<PREFIX>-03` | Confirmar movimiento y conciliación de stock | 3 | `<PREFIX>-02` |
 
-Fuentes preservadas en las tres hijas: `docs/FRD-pagos.md#checkout` (functional), `docs/ARCH-convenciones.md#idempotencia` (architecture), `docs/UI-checkout.md#modal-tarjeta` (ui).
+Fuentes preservadas en las tres hijas: `docs/FRD-inventario.md#entradas` (functional), `docs/ARCH-convenciones.md#idempotencia` (architecture), `docs/UI-bodega.md#panel-movimientos` (ui).
 ```
 
 ## Prohibiciones
