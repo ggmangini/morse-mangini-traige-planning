@@ -64,7 +64,7 @@ sections:
       - US-08
       - US-09
   docs/UI-Sandbox.md#componentes-y-reglas-visuales:
-    hash: sha256:24ca524192ca80be2e7b4d13949d9fa048709be124d8c57ff5ef6fe8b94e50d7
+    hash: sha256:d2f6aa9f7e85950e4195e60ddcf1e0a6b72e436e5a63885886dfe39315a58fe4
     disposition: contextual_enrichment
     rationale: Subsección de detalle visual del modal de checkout (formulario, estado pending, insignia authorized y tabla de errores) que enriquece el contexto de US-04, US-05 y US-06 sin originar tickets autónomos.
     linked_nodes:
@@ -72,11 +72,11 @@ sections:
       - US-05
       - US-06
   docs/UI-Sandbox.md#especificacion-ui-ux-checkout-reembolsos-y-estados-de-respuesta:
-    hash: sha256:c8eba44f92549630a104dcd3f7170b38cc7e3a277fbb2b477fd866b393961044
+    hash: sha256:5c0fa4fcaa3a78c6b6354171fe006f38f7200e915f8dc60a8ce75c4b4b534b97
     disposition: reference_only
     rationale: Sección raíz/contenedora de la especificación UI/UX; su contenido se clasifica en las secciones modal-checkout, componentes-y-reglas-visuales y refunds-ui.
   docs/UI-Sandbox.md#modal-checkout:
-    hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
+    hash: sha256:7517d541cc323338ebecf15892edd582bf78790afad4caa09a0af5d3fdea8fa6
     disposition: capability_driver
     rationale: Especifica el modal de tarjeta y el manejo visual de errores de checkout que complementa el flujo de EP-02 y las historias US-04, US-05 y US-06.
     linked_nodes:

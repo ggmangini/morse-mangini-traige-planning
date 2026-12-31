@@ -12,8 +12,8 @@ Esta especificación visual complementa `docs/frd_sandbox.md#checkout-completo`.
 
 | Código de backend | Mensaje visible al usuario | Estilo visual | Acción sugerida |
 | --- | --- | --- | --- |
-| `AMOUNT_LIMIT_EXCEEDED` | *"El monto supera el límite permitido por transacción."* | Banner rojo + foco en resumen | Ajustar monto o dividir orden |
-| `PROCESSOR_TIMEOUT` | *"La confirmación está tardando. Reintentar sin cargo doble."* | Banner ámbar + botón **Reintentar** | Reintentar con misma clave |
+| `AMOUNT_LIMIT_EXCEEDED` | *"El monto supera el límite permitido por transacción."* | Banner rojo + foco en resumen | Reducir monto o dividir orden |
+| `PROCESSOR_TIMEOUT` | *"La confirmación está tardando. Reintentar sin cargo doble."* | Banner ámbar + botón **Verificar estado sin doble cobro** | Reintentar con misma clave |
 | `CARD_DECLINED` | *"Tu banco rechazó el cargo. Verifica tus datos o usa otra tarjeta."* | Texto de error bajo el formulario | Cambiar método de pago |
 | `MERCHANT_SUSPENDED` | *"El comercio no está habilitado para procesar cobros."* | Modal bloqueante | Contactar soporte |
 

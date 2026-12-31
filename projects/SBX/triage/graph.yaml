@@ -1,5 +1,5 @@
 project_key: SBX
-last_sync: '2026-12-30T17:59:21.524Z'
+last_sync: '2026-12-31T03:46:46.593Z'
 nodes:
   EP-01:
     type: Epic
@@ -56,8 +56,8 @@ nodes:
     sprint_id: null
     start_date: '2027-01-18'
     due_date: '2027-01-29'
-    content_hash: sha256:76b90797100b77531929e7acfa07bcc520afe2dad0cdb46d74f0dcb593afc851
-    synced_content_hash: sha256:76b90797100b77531929e7acfa07bcc520afe2dad0cdb46d74f0dcb593afc851
+    content_hash: sha256:a4712a0049ce387ed758392ca8fa345ace60d1a79e4aee1602ba2c1d38458edc
+    synced_content_hash: sha256:a4712a0049ce387ed758392ca8fa345ace60d1a79e4aee1602ba2c1d38458edc
     synced_jira_snapshot:
       title: Checkout, autorización, captura y conciliación
       labels:
@@ -91,10 +91,10 @@ nodes:
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
       - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
-        hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
+        hash: sha256:7517d541cc323338ebecf15892edd582bf78790afad4caa09a0af5d3fdea8fa6
       - path: docs/UI-Sandbox.md#modal-checkout
         role: qa
-        hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
+        hash: sha256:7517d541cc323338ebecf15892edd582bf78790afad4caa09a0af5d3fdea8fa6
   EP-03:
     type: Epic
     file: backlog/EP-03.md
@@ -262,8 +262,8 @@ nodes:
     story_points: 3
     execution_order: wave-4
     sprint_id: SP-02
-    content_hash: sha256:a2e1afb5cdd8aeb2c62fb3fc6a8efffec623492901b3d5c5012400167f677407
-    synced_content_hash: sha256:a2e1afb5cdd8aeb2c62fb3fc6a8efffec623492901b3d5c5012400167f677407
+    content_hash: sha256:f6a61e4fc2e7549f514614b06342a8c017baad5b75381839161a709b5f595190
+    synced_content_hash: sha256:f6a61e4fc2e7549f514614b06342a8c017baad5b75381839161a709b5f595190
     synced_jira_snapshot:
       title: Formulario de tarjeta y pre-validación del cobro
       labels:
@@ -297,7 +297,7 @@ nodes:
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
       - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
-        hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
+        hash: sha256:7517d541cc323338ebecf15892edd582bf78790afad4caa09a0af5d3fdea8fa6
   US-05:
     type: Story
     file: backlog/US-05.md
@@ -307,8 +307,8 @@ nodes:
     story_points: 5
     execution_order: wave-5
     sprint_id: null
-    content_hash: sha256:7536e4b9dae6724ff911b02ba245f57de722ecc4b6bde242a0d5d4ddf470ec9c
-    synced_content_hash: sha256:7536e4b9dae6724ff911b02ba245f57de722ecc4b6bde242a0d5d4ddf470ec9c
+    content_hash: sha256:5fcba221d0c61fd9760509b00f817db86edc28165d4bd3910c42f2461042b942
+    synced_content_hash: sha256:5fcba221d0c61fd9760509b00f817db86edc28165d4bd3910c42f2461042b942
     synced_jira_snapshot:
       title: Autorización idempotente del cobro con reintento ante timeout
       labels:
@@ -340,7 +340,7 @@ nodes:
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
       - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
-        hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
+        hash: sha256:7517d541cc323338ebecf15892edd582bf78790afad4caa09a0af5d3fdea8fa6
   US-06:
     type: Story
     file: backlog/US-06.md
@@ -383,7 +383,7 @@ nodes:
         hash: sha256:877983ea21249777a502f0dd104f4642a74244f9ecff2b6c19803352cadcc458
       - path: docs/UI-Sandbox.md#modal-checkout
         role: ui
-        hash: sha256:4bdc6c22a35c0b7d3489e19d428936e067fa577a2fa35a9824bb9246e642c2f0
+        hash: sha256:7517d541cc323338ebecf15892edd582bf78790afad4caa09a0af5d3fdea8fa6
   US-07:
     type: Story
     file: backlog/US-07.md
